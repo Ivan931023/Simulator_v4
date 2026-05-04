@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amo-experiment-simulator"
+version = "0.2.0"
+description = "Optical-path simulator for atomic, molecular and optical (AMO) physics experiments — Python library (ray / Gaussian / wave optics) plus a browser playground (Three.js drag-and-drop optical table)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [{ name = "Ivan Chen" }]
+keywords = [
+    "AMO", "optics", "physics", "simulation",
+    "Gaussian beam", "ray tracing", "Jones calculus",
+    "Fabry-Perot", "AOM", "EOM", "SLM",
+    "tapered amplifier", "wavefront sensor",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.9",
+    "matplotlib>=3.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-cov", "ruff"]
+
+[project.urls]
+Homepage      = "https://github.com/yourname/amo-experiment-simulator"
+Documentation = "https://github.com/yourname/amo-experiment-simulator/blob/main/docs"
+Changelog     = "https://github.com/yourname/amo-experiment-simulator/blob/main/CHANGELOG.md"
+Issues        = "https://github.com/yourname/amo-experiment-simulator/issues"
+
+# The Python package itself stays importable as `amopy` for backwards
+# compatibility with every existing example / test / downstream user.
+# Only the published *project name* (above) is the new full name.
+[tool.setuptools.packages.find]
+include = ["amopy*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.mypy]
+ignore_missing_imports = true
+warn_return_any = true
+strict_optional = true
